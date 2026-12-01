@@ -1,0 +1,30 @@
+name: macOS Build Test
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - release
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Erlang
+        run: |
+          brew update
+          brew install erlang
+
+      - name: Show versions
+        run: |
+          erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().' -noshell
+          make --version
+
+      - name: Build Wings
+        run: |
+          make
